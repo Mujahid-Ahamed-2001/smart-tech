@@ -1,0 +1,329 @@
+
+# ==========================================================
+# E-COMMERCE WEBSITE - COMPLETE .HTACCESS CONFIGURATION
+# Apache 2.4+
+# PHP Front Controller: index.php
+# ==========================================================
+
+
+# ----------------------------------------------------------
+# 1. BASIC SERVER CONFIGURATION
+# ----------------------------------------------------------
+
+Options -Indexes
+Options -MultiViews
+
+DirectoryIndex index.php
+
+ServerSignature Off
+
+
+# ----------------------------------------------------------
+# 2. ENABLE REWRITE ENGINE
+# ----------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+
+    RewriteEngine On
+    RewriteBase /
+
+
+    # ------------------------------------------------------
+    # 3. FORCE HTTPS
+    # ------------------------------------------------------
+    # Enable this section when SSL is installed and working.
+
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+
+    # ------------------------------------------------------
+    # 4. REMOVE INDEX.PHP FROM URL
+    # ------------------------------------------------------
+
+    RewriteCond %{THE_REQUEST} \s/+index\.php(?:[\s?]) [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+
+
+    # ------------------------------------------------------
+    # 5. REMOVE TRAILING SLASH
+    # ------------------------------------------------------
+    # Keeps URLs consistent for SEO.
+    # Does not affect the root URL.
+
+    RewriteCond %{REQUEST_URI} .+/$
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+
+    # ------------------------------------------------------
+    # 6. PRESERVE REAL FILES AND DIRECTORIES
+    # ------------------------------------------------------
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+
+    # ------------------------------------------------------
+    # 7. SITEMAP AND ROBOTS
+    # ------------------------------------------------------
+
+    RewriteRule ^sitemap\.xml$ sitemap.php [QSA,L]
+    RewriteRule ^robots\.txt$ robots.php [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 8. PRODUCT ROUTES
+    # ------------------------------------------------------
+
+    RewriteRule ^products/?$ index.php?route=products [QSA,L]
+
+    RewriteRule ^products/category/(.+)$ index.php?route=product-category&slug=$1 [QSA,L]
+
+    RewriteRule ^products/([^/]+)/?$ index.php?route=product-details&slug=$1 [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 9. SERVICE ROUTES
+    # ------------------------------------------------------
+
+    RewriteRule ^services/?$ index.php?route=services [QSA,L]
+
+    RewriteRule ^services/category/(.+)$ index.php?route=service-category&slug=$1 [QSA,L]
+
+    RewriteRule ^services/([^/]+)/?$ index.php?route=service-details&slug=$1 [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 10. BLOG ROUTES
+    # ------------------------------------------------------
+
+    RewriteRule ^blog/?$ index.php?route=blog [QSA,L]
+
+    RewriteRule ^blog/category/(.+)$ index.php?route=blog-category&slug=$1 [QSA,L]
+
+    RewriteRule ^blog/([^/]+)/?$ index.php?route=blog-details&slug=$1 [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 11. PRODUCT SEARCH
+    # ------------------------------------------------------
+
+    RewriteRule ^search/?$ index.php?route=search [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 12. SHOPPING CART
+    # ------------------------------------------------------
+
+    RewriteRule ^cart/?$ index.php?route=cart [QSA,L]
+
+    RewriteRule ^checkout/?$ index.php?route=checkout [QSA,L]
+
+    RewriteRule ^checkout/success/?$ index.php?route=checkout-success [QSA,L]
+
+    RewriteRule ^checkout/cancel/?$ index.php?route=checkout-cancel [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 13. CUSTOMER ACCOUNT
+    # ------------------------------------------------------
+
+    RewriteRule ^login/?$ index.php?route=login [QSA,L]
+
+    RewriteRule ^register/?$ index.php?route=register [QSA,L]
+
+    RewriteRule ^logout/?$ index.php?route=logout [QSA,L]
+
+    RewriteRule ^forgot-password/?$ index.php?route=forgot-password [QSA,L]
+
+    RewriteRule ^reset-password/?$ index.php?route=reset-password [QSA,L]
+
+    RewriteRule ^my-account/?$ index.php?route=my-account [QSA,L]
+
+    RewriteRule ^my-account/orders/?$ index.php?route=my-orders [QSA,L]
+
+    RewriteRule ^my-account/orders/([0-9]+)/?$ index.php?route=order-details&id=$1 [QSA,L]
+
+    RewriteRule ^my-account/profile/?$ index.php?route=my-profile [QSA,L]
+
+    RewriteRule ^my-account/addresses/?$ index.php?route=my-addresses [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 14. GENERAL WEBSITE PAGES
+    # ------------------------------------------------------
+
+    RewriteRule ^about/?$ index.php?route=about [QSA,L]
+
+    RewriteRule ^contact/?$ index.php?route=contact [QSA,L]
+
+    RewriteRule ^faq/?$ index.php?route=faq [QSA,L]
+
+    RewriteRule ^privacy-policy/?$ index.php?route=privacy-policy [QSA,L]
+
+    RewriteRule ^terms-and-conditions/?$ index.php?route=terms [QSA,L]
+
+    RewriteRule ^shipping-policy/?$ index.php?route=shipping-policy [QSA,L]
+
+    RewriteRule ^return-policy/?$ index.php?route=return-policy [QSA,L]
+
+    RewriteRule ^refund-policy/?$ index.php?route=refund-policy [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 15. ADMIN PANEL
+    # ------------------------------------------------------
+
+    RewriteRule ^admin/?$ admin/index.php [QSA,L]
+
+    RewriteRule ^admin/(.*)$ admin/index.php?route=$1 [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 16. API ROUTES
+    # ------------------------------------------------------
+
+    RewriteRule ^api/(.*)$ api/index.php?route=$1 [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 17. CUSTOM 404 PAGE
+    # ------------------------------------------------------
+
+    RewriteRule ^404/?$ index.php?route=404 [QSA,L]
+
+
+    # ------------------------------------------------------
+    # 18. DEFAULT ROUTING
+    # ------------------------------------------------------
+    # All remaining requests go through the main router.
+
+    RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+
+</IfModule>
+
+
+# ----------------------------------------------------------
+# 19. SECURITY - BLOCK SENSITIVE FILES
+# ----------------------------------------------------------
+
+<FilesMatch "(^\.|\.env|\.ini|\.log|\.sql|\.bak|\.old|\.config|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml)$">
+    Require all denied
+</FilesMatch>
+
+
+# Block access to Git and SVN directories.
+
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.svn
+
+
+# Protect important configuration files.
+
+<FilesMatch "^(config|database|connection|db|settings)\.php$">
+    Require all denied
+</FilesMatch>
+
+
+# ----------------------------------------------------------
+# 20. PREVENT PHP EXECUTION IN UPLOAD DIRECTORIES
+# ----------------------------------------------------------
+# Create a separate .htaccess inside uploads/ as well.
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+
+# ----------------------------------------------------------
+# 21. SECURITY HEADERS
+# ----------------------------------------------------------
+
+<IfModule mod_headers.c>
+
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+</IfModule>
+
+
+# ----------------------------------------------------------
+# 22. GZIP COMPRESSION
+# ----------------------------------------------------------
+
+<IfModule mod_deflate.c>
+
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE image/svg+xml
+
+</IfModule>
+
+
+# ----------------------------------------------------------
+# 23. BROWSER CACHING
+# ----------------------------------------------------------
+
+<IfModule mod_expires.c>
+
+    ExpiresActive On
+
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+
+    ExpiresByType application/pdf "access plus 1 month"
+
+</IfModule>
+
+
+# ----------------------------------------------------------
+# 24. CACHE CONTROL
+# ----------------------------------------------------------
+
+<IfModule mod_headers.c>
+
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp|avif|svg|woff|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+</IfModule>
+
+
+# ----------------------------------------------------------
+# 25. CUSTOM ERROR PAGES
+# ----------------------------------------------------------
+
+ErrorDocument 400 /400
+ErrorDocument 403 /403
+ErrorDocument 404 /404
+ErrorDocument 500 /500
+
+
+# ==========================================================
+# END OF CONFIGURATION
+# ==========================================================
