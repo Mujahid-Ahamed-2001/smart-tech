@@ -1,0 +1,11 @@
+/.env
+/vendor/
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/uploads/*
+!/uploads/.htaccess
+!/uploads/.gitkeep

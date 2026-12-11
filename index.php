@@ -1,48 +1,32 @@
 <?php
 
-$route = $_GET['route'] ?? 'home';
-$slug  = $_GET['slug'] ?? null;
+// Load environment configuration before Composer and session startup.
+require_once __DIR__ . '/config/constants.php';
+require_once __DIR__ . '/vendor/autoload.php';
+ErrorHandler::register();
+configure_session();
 
-switch ($route) {
+$router = new Router();
 
-    case 'products':
-        // Load all products
-        break;
-
-    case 'product-category':
-        // Load product category
-        break;
-
-    case 'product-details':
-        // Load individual product
-        break;
-
-    case 'services':
-        // Load all services
-        break;
-
-    case 'service-category':
-        // Load service category
-        break;
-
-    case 'service-details':
-        // Load individual service
-        break;
-
-    case 'blog':
-        // Load blog listing
-        break;
-
-    case 'blog-category':
-        // Load blog category
-        break;
-
-    case 'blog-details':
-        // Load individual blog
-        break;
-
-    default:
-        http_response_code(404);
-        include '404.php';
-        break;
+// Development diagnostics never appear in production route tables.
+if (APP_ENV === 'development') {
+    $router->get('/_dev/route-test', static fn () => 'Routing is working.');
+    $router->get('/_dev/autoload-test', static fn () => class_exists('Database') ? 'Autoload is working.' : 'Autoload failed.');
+    $router->get('/_dev/error-test', static function () { throw new RuntimeException('Deliberate development error.'); });
+    $router->get('/_dev/test/{id}', static fn ($id) => 'Received ID: ' . e($id));
+    $router->post('/_dev/test', static fn () => 'POST request received.');
+    $router->get('/_dev/json-test', [TestController::class, 'jsonProbe']);
+    $router->get('/_dev/redirect-test', [TestController::class, 'redirectProbe']);
 }
+
+foreach ([
+    ['/', 'HomeController', 'index'],
+    ['/products', 'ProductController', 'index'],
+    ['/blog', 'BlogController', 'index'],
+] as [$path, $controller, $method]) {
+    // Feature controllers remain placeholders until their website work is authorized.
+    if (class_exists($controller) && is_callable([$controller, $method])) {
+        $router->get($path, [$controller, $method]);
+    }
+}
+$router->dispatch();

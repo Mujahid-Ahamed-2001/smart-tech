@@ -1,0 +1,20 @@
+
+{
+    "name": "smart-tech/website",
+    "description": "Smart Tech Solutions Website",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "classmap": [
+            "config/",
+            "core/",
+            "controllers/",
+            "models/"
+        ],
+        "files": [
+            "core/helpers.php"
+        ]
+    }
+}
