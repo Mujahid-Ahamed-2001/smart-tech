@@ -10,27 +10,66 @@ Options -MultiViews
 DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
+
     RewriteEngine On
+
+    # ----------------------------------------
+    # Standalone NE-Admin application
+    # ----------------------------------------
+
+    # Do not route NE-Admin through the public MVC.
+    # Preserve direct PHP access and internal admin routing.
+    RewriteRule ^NE-Admin(?:/|$) - [END,NC]
+
+    # ----------------------------------------
+    # Security
+    # ----------------------------------------
+
     RewriteRule (^|/)\.(git|svn)(/|$) - [F,L,NC]
     RewriteRule ^(storage|vendor)(/|$) - [F,L,NC]
+
+    # ----------------------------------------
+    # SEO routes
+    # ----------------------------------------
+
     RewriteRule ^robots\.txt$ robots.php [QSA,L]
     RewriteRule ^sitemap\.xml$ sitemap.php [QSA,L]
 
-    # Canonicalize direct PHP requests while allowing the internal front-controller rewrite.
+    # ----------------------------------------
+    # Canonical redirects
+    # Exclude NE-Admin completely
+    # ----------------------------------------
+
+    RewriteCond %{REQUEST_URI} !/NE-Admin(?:/|$) [NC]
     RewriteCond %{THE_REQUEST} \s/+.*index\.php(?:[\s?]) [NC]
     RewriteCond %{REQUEST_URI} ^(.*)/index\.php$ [NC]
     RewriteRule ^index\.php$ %1/ [R=301,L]
+
+    RewriteCond %{REQUEST_URI} !/NE-Admin(?:/|$) [NC]
     RewriteCond %{THE_REQUEST} \s/+.+\.php(?:[\s?]) [NC]
     RewriteCond %{REQUEST_URI} ^(.*)/([^/]+)\.php$ [NC]
     RewriteRule ^(.+)\.php$ %1/%2 [R=301,L,NE]
 
-    # Apache derives the base path from this directory, for both subdirectory
-    # installs (for example /smart-tech) and domain-root deployments.
+    # ----------------------------------------
+    # Existing files and directories
+    # ----------------------------------------
+
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
+
+    # ----------------------------------------
+    # Main website front controller
+    # ----------------------------------------
+
     RewriteRule ^ index.php [QSA,L]
+
 </IfModule>
+
+
+# --------------------------------------------
+# Protected files
+# --------------------------------------------
 
 <FilesMatch "(^\.env|^\.git|\.sql$|\.log$|\.ini$|\.bak$|\.old$|^composer\.(json|lock)$|^phpunit\.xml$)">
     Require all denied
@@ -40,8 +79,15 @@ DirectoryIndex index.php
     Require all denied
 </FilesMatch>
 
+
+# --------------------------------------------
+# Security headers
+# --------------------------------------------
+
 <IfModule mod_headers.c>
+
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
 </IfModule>

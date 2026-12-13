@@ -1,6 +1,40 @@
 
 $(document).ready(function () {
 
+
+    /* =====================================
+    SMOOTH SCROLL
+    ===================================== */
+
+    $('a[href^="#"]').on("click", function (e) {
+
+        const target = $(this).attr("href");
+
+        if (!target || target === "#") {
+            return;
+        }
+
+        const $target = $(target);
+
+        if (!$target.length) {
+            return;
+        }
+
+        e.preventDefault();
+
+        const scrollPosition = $target.offset().top;
+
+        $("html, body").stop().animate(
+            {
+                scrollTop: scrollPosition
+            },
+            1200,
+            "swing"
+        );
+
+    });
+
+
     /* =====================================
        TESTIMONIAL NAVIGATION
     ===================================== */

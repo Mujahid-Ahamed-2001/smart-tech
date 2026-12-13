@@ -1,0 +1,11 @@
+[2026-12-11 17:22:48] Exception: Smart Tech error handler test in F:\Xampp\htdocs\smart-tech\index.php on line 71
+[2026-12-11 17:23:13] Exception: Smart Tech error handler test in F:\Xampp\htdocs\smart-tech\index.php on line 71
+[2026-12-11 17:23:14] Exception: Smart Tech error handler test in F:\Xampp\htdocs\smart-tech\index.php on line 71
+[2026-12-11 17:23:15] Exception: Smart Tech error handler test in F:\Xampp\htdocs\smart-tech\index.php on line 71
+[2026-12-11 17:24:29] Exception: Smart Tech error handler test in F:\Xampp\htdocs\smart-tech\index.php on line 44
+[2026-12-11 17:24:30] Exception: Smart Tech error handler test in F:\Xampp\htdocs\smart-tech\index.php on line 44
+[2026-12-11 17:24:32] Error: Class "ProductController" not found in F:\Xampp\htdocs\smart-tech\core\Router.php on line 161
+[2026-12-11 17:26:47] RuntimeException: Controller class not found: HomeController in F:\Xampp\htdocs\smart-tech\core\Router.php on line 246
+[2026-12-11 17:30:18] RuntimeException: Controller class not found: TestController in F:\Xampp\htdocs\smart-tech\core\Router.php on line 246
+[2026-12-13T05:21:21+01:00] InvalidArgumentException: Invalid view path. | InvalidArgumentException: Invalid view path. in F:\Xampp\htdocs\smart-tech\core\Controller.php:18 | #0 F:\Xampp\htdocs\smart-tech\controllers\NEAdminController.php(11): Controller->view('F:\\Xampp\\htdocs...') #1 F:\Xampp\htdocs\smart-tech\core\Router.php(355): NEAdminController->home() #2 F:\Xampp\htdocs\smart-tech\core\Router.php(276): Router->executeAction(Array, Array) #3 F:\Xampp\htdocs\smart-tech\core\Router.php(292): Router->{closure}(Array) #4 F:\Xampp\htdocs\smart-tech\index.php(50): Router->dispatch() #5 {main}
+[2026-12-13T06:48:38+01:00] RuntimeException: Deliberate development error. | RuntimeException: Deliberate development error. in F:\Xampp\htdocs\smart-tech\index.php:15 | #0 F:\Xampp\htdocs\smart-tech\core\Router.php(363): {closure}() #1 F:\Xampp\htdocs\smart-tech\core\Router.php(276): Router->executeAction(Object(Closure), Array) #2 F:\Xampp\htdocs\smart-tech\core\Router.php(292): Router->{closure}(Array) #3 F:\Xampp\htdocs\smart-tech\index.php(47): Router->dispatch() #4 {main}

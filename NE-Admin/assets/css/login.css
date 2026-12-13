@@ -1,0 +1,18 @@
+.ri-spin {
+    display: inline-block;
+    animation: ri-spin 1s linear infinite;
+}
+
+@keyframes ri-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.btn-sign:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
