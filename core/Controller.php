@@ -32,24 +32,16 @@ class Controller
             return;
         }
 
-        // Common layout files
-        $header = __DIR__ . '/../views/layouts/header.php';
-        $navigation = __DIR__ . '/../views/layouts/navigation.php';
-        $footer = __DIR__ . '/../views/layouts/footer.php';
+        // Main website layout
+        $layout = __DIR__ . '/../views/layouts/main.php';
 
-        if (
-            !is_file($header) ||
-            !is_file($navigation) ||
-            !is_file($footer)
-        ) {
-            throw new RuntimeException("Website layout files are missing.");
+        if (!is_file($layout)) {
+            throw new RuntimeException("Main layout file is missing.");
         }
 
         $layoutData = array_merge($data, ['content' => $content]);
-        echo $this->captureView($header, $layoutData);
-        echo $this->captureView($navigation, $layoutData);
-        echo $content;
-        echo $this->captureView($footer, $layoutData);
+
+        echo $this->captureView($layout, $layoutData);
     }
 
     /** Include a PHP template in an isolated scope and always restore buffers. */

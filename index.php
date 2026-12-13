@@ -18,15 +18,30 @@ if (APP_ENV === 'development') {
     $router->get('/_dev/json-test', [TestController::class, 'jsonProbe']);
     $router->get('/_dev/redirect-test', [TestController::class, 'redirectProbe']);
 }
+// var_dump([
+//     'HomeController' => class_exists('HomeController'),
+//     'HomeIndex' => is_callable(['HomeController', 'index']),
+//     'ProductController' => class_exists('ProductController'),
+//     'ProductIndex' => is_callable(['ProductController', 'index']),
+// ]);
 
+// exit;
+// var_dump([
+//     'Controller' => class_exists('Controller'),
+//     'HomeController' => class_exists('HomeController'),
+//     'ProductController' => class_exists('ProductController'),
+// ]);
+
+// exit;
 foreach ([
     ['/', 'HomeController', 'index'],
     ['/products', 'ProductController', 'index'],
     ['/blog', 'BlogController', 'index'],
 ] as [$path, $controller, $method]) {
-    // Feature controllers remain placeholders until their website work is authorized.
-    if (class_exists($controller) && is_callable([$controller, $method])) {
+
+    if (class_exists($controller) && method_exists($controller, $method)) {
         $router->get($path, [$controller, $method]);
     }
 }
+
 $router->dispatch();

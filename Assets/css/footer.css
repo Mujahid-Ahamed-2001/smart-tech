@@ -1,0 +1,226 @@
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    width: 100%;
+    background: #061431;
+    color: #ffffff;
+    padding: 48px 0 0;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 25px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   FOOTER GRID
+========================================= */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.75fr 1.15fr 1fr;
+    gap: 45px;
+    padding-bottom: 35px;
+}
+
+
+/* =========================================
+   COMPANY INFORMATION
+========================================= */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.footer-logo img {
+    display: block;
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+
+    /* Convert existing dark logo to white for the footer */
+    filter: brightness(0) invert(1);
+}
+
+.footer-description {
+    max-width: 260px;
+    color: #b8c5d9;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 18px;
+}
+
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-social-links a {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+}
+
+.footer-social-links a:hover {
+    color: #ffffff;
+    background: #0866d8;
+    border-color: #0866d8;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   FOOTER COLUMNS
+========================================= */
+
+.footer-column h3 {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 650;
+    margin: 3px 0 20px;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    display: inline-block;
+    color: #b8c5d9;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #4d9aff;
+}
+
+
+/* =========================================
+   CONTACT DETAILS
+========================================= */
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    color: #b8c5d9;
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin-bottom: 13px;
+}
+
+.footer-contact-item i {
+    width: 15px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+.footer-bottom {
+    padding: 17px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #aebbd0;
+    font-size: 11px;
+    margin: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .site-footer {
+        padding-top: 40px;
+    }
+
+    .footer-container {
+        padding: 0 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 20px;
+    }
+
+    .footer-company {
+        grid-column: 1 / -1;
+    }
+
+    .footer-logo img {
+        width: 175px;
+    }
+
+    .footer-description {
+        max-width: 320px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-company {
+        grid-column: auto;
+    }
+
+}
