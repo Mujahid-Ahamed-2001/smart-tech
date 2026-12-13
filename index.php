@@ -35,13 +35,18 @@ if (APP_ENV === 'development') {
 // exit;
 foreach ([
     ['/', 'HomeController', 'index'],
+    ['/about', 'PageController', 'about'],
     ['/products', 'ProductController', 'index'],
     ['/blog', 'BlogController', 'index'],
+    ['/contact-us', 'PageController', 'contact'],
 ] as [$path, $controller, $method]) {
 
     if (class_exists($controller) && method_exists($controller, $method)) {
         $router->get($path, [$controller, $method]);
     }
 }
+
+// Contact form submit (protected with CSRF token)
+$router->post('/contact-us', [LeadController::class, 'store'], [csrf_middleware()]);
 
 $router->dispatch();
