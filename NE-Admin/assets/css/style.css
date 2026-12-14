@@ -10,6 +10,7 @@ Contact: themepixels@gmail.com
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&display=swap");
+@import "../../../Assets/css/tabler-icons/tabler-icons.css";
 /*!
  * Bootstrap  v5.2.3 (https://getbootstrap.com/)
  * Copyright 2011-2022 The Bootstrap Authors
@@ -13092,11 +13093,11 @@ textarea.form-control-lg {
   color: #506fd9;
   transform: scale(1.1);
 }
-.header-logo img{
+.header-logo img, .sidebar-logo img{
   width: 100%;
   /* filter: brightness(0) ; */
 }
-[data-skin=dark] .header-logo img{
+[data-skin=dark] .header-logo img,[data-skin=dark] .sidebar-logo img{
   filter: brightness(0) invert(1);
 
 }
