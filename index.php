@@ -36,6 +36,7 @@ if (APP_ENV === 'development') {
 foreach ([
     ['/', 'HomeController', 'index'],
     ['/about', 'PageController', 'about'],
+    ['/projects', 'PageController', 'projects'],
     ['/products', 'ProductController', 'index'],
     ['/blog', 'BlogController', 'index'],
     ['/contact-us', 'PageController', 'contact'],
