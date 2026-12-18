@@ -87,45 +87,161 @@ $('.form-search .form-control').on('focusin focusout', function(e){
 });
 
 // Show/hide sidebar
-$('#menuSidebar').on('click', function(e){
-  e.preventDefault();
 
-  if(window.matchMedia('(min-width: 992px)').matches) {
-    $('body').toggleClass('sidebar-hide');
-  } else {
-    $('body').toggleClass('sidebar-show');
-  }
-});
+// Load saved sidebar state
+var sidebarState = localStorage.getItem('sidebar-state');
 
-// Show/hide sidebar offset
-$('#menuSidebarOffset').on('click', function(e){
-  e.preventDefault();
-
-  $('body').toggleClass('sidebar-show');
-});
-
-// Load skin mode
-var skinMode = localStorage.getItem('skin-mode');
-if(skinMode) {
-  $('html').attr('data-skin', 'dark');
-  $('#skinMode .nav-link:last-child').addClass('active').siblings().removeClass('active');
+if (sidebarState === 'closed') {
+    if (window.matchMedia('(min-width: 992px)').matches) {
+        $('body').addClass('sidebar-hide');
+    } else {
+        $('body').removeClass('sidebar-show');
+    }
+} else if (sidebarState === 'open') {
+    if (window.matchMedia('(min-width: 992px)').matches) {
+        $('body').removeClass('sidebar-hide');
+    } else {
+        $('body').addClass('sidebar-show');
+    }
 }
 
-// Set skin mode
-$('#skinMode .nav-link').on('click', function(e){
-  e.preventDefault();
-  $(this).addClass('active').siblings().removeClass('active');
+// Toggle sidebar
 
-  var mode = $(this).text().toLowerCase();
-  if(mode == 'dark') {
-    $('html').attr('data-skin', 'dark');
-    localStorage.setItem('skin-mode', mode);
-  } else {
-    localStorage.removeItem('skin-mode');
-    $('html').attr('data-skin', '');
-  }
+function toggleSidebar() {
+    var isDesktop = window.matchMedia('(min-width: 992px)').matches;
+
+    if (isDesktop) {
+        $('body').toggleClass('sidebar-hide');
+
+        localStorage.setItem(
+            'sidebar-state',
+            $('body').hasClass('sidebar-hide') ? 'closed' : 'open'
+        );
+    } else {
+        $('body').toggleClass('sidebar-show');
+
+        localStorage.setItem(
+            'sidebar-state',
+            $('body').hasClass('sidebar-show') ? 'open' : 'closed'
+        );
+    }
+}
+
+// Toggle sidebar using buttons
+$('#menuSidebar, #menuSidebarOffset').on('click', function(e) {
+    e.preventDefault();
+    toggleSidebar();
 });
 
+// Toggle sidebar using Escape key
+$(document).on('keyup', function(e) {
+    if (e.key === 'Escape') {
+        toggleSidebar();
+    }
+});
+
+
+// Load skin mode
+// =====================================
+// DARK / LIGHT MODE
+// =====================================
+
+function applySkinMode(mode) {
+
+    const updateTheme = function () {
+
+        if (mode === 'dark') {
+            $('html').attr('data-skin', 'dark');
+            localStorage.setItem('skin-mode', 'dark');
+        } else {
+            $('html').removeAttr('data-skin');
+            localStorage.removeItem('skin-mode');
+        }
+
+        // Update switch
+        $('#toggleDark').prop('checked', mode === 'dark');
+
+        // Update theme menu active state
+        $('#skinMode .nav-link').removeClass('active');
+
+        $('#skinMode .nav-link').filter(function () {
+            return $(this).text().trim().toLowerCase() === mode;
+        }).addClass('active');
+    };
+
+    // Animate theme change when supported
+    if (document.startViewTransition) {
+        document.startViewTransition(function () {
+            updateTheme();
+        });
+    } else {
+        updateTheme();
+    }
+}
+
+// Load saved theme without animation
+var savedSkinMode = localStorage.getItem('skin-mode');
+
+if (savedSkinMode === 'dark') {
+    $('html').attr('data-skin', 'dark');
+    $('#toggleDark').prop('checked', true);
+    $('#skinMode .nav-link:last-child').addClass('active');
+} else {
+    $('html').removeAttr('data-skin');
+    $('#toggleDark').prop('checked', false);
+    $('#skinMode .nav-link:first-child').addClass('active');
+}
+
+// Switch interaction
+$(document).on('change', '#toggleDark', function () {
+    applySkinMode($(this).is(':checked') ? 'dark' : 'light');
+});
+
+// Theme menu interaction
+$('#skinMode .nav-link').on('click', function (e) {
+    e.preventDefault();
+
+    var mode = $(this).text().trim().toLowerCase();
+
+    applySkinMode(mode);
+});
+// Toggle Fullscreen
+
+function updateFullscreenButton() {
+
+    var icon = $('#toggleFullscreen i');
+    var button = $('#toggleFullscreen');
+
+    if (document.fullscreenElement) {
+
+        icon.removeClass('ri-fullscreen-line')
+            .addClass('ri-fullscreen-exit-line');
+
+        button.attr('title', 'Exit Fullscreen');
+
+    } else {
+
+        icon.removeClass('ri-fullscreen-exit-line')
+            .addClass('ri-fullscreen-line');
+
+        button.attr('title', 'Enter Fullscreen');
+    }
+}
+$(document).on('click', '#toggleFullscreen', function () {
+
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+
+});
+document.addEventListener('fullscreenchange', function () {
+    updateFullscreenButton();
+});
+$(document).ready(function () {
+    updateFullscreenButton();
+});
 // Load sidebar skin
 var sidebarSkin = localStorage.getItem('sidebar-skin');
 if(sidebarSkin) {
@@ -175,3 +291,36 @@ $('#layoutDirection .nav-link').on('click', function(e){
 
   window.location.href = newLoc;
 })
+// Global Logout Confirmation
+$(document).on('click', '.logout-link', function (e) {
+    e.preventDefault();
+
+    var logoutUrl = $(this).attr('href');
+
+    Swal.fire({
+        title: 'Are you sure?',
+        text: 'You will be logged out of your account.',
+        icon: 'warning',
+
+        showCancelButton: true,
+
+        confirmButtonText: '<i class="ri-logout-box-r-line"></i> Yes, log out',
+        cancelButtonText: 'Cancel',
+
+        confirmButtonColor: '#e34b4b',
+        cancelButtonColor: '#64748b',
+
+        reverseButtons: true,
+        focusCancel: true,
+
+        customClass: {
+            popup: 'logout-confirm-popup',
+            confirmButton: 'logout-confirm-btn',
+            cancelButton: 'logout-cancel-btn'
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = logoutUrl;
+        }
+    });
+});
