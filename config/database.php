@@ -16,7 +16,7 @@ class Dbh
         $this->port = getenv('DB_PORT') ?: '3307';
         $this->user = getenv('DB_USERNAME') ?: 'root';
         $this->pwd = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '';
-        $this->dbName = getenv('DB_DATABASE') ?: 'smart-tech';
+        $this->dbName = getenv('DB_DATABASE') ?: 'smart_tech';
     }
 
     protected function createConnection()
