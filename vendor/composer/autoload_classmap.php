@@ -18,5 +18,6 @@ return array(
     'Product' => $baseDir . '/models/Product.php',
     'ProductController' => $baseDir . '/controllers/ProductController.php',
     'Router' => $baseDir . '/core/Router.php',
+    'ServiceController' => $baseDir . '/controllers/ServiceController.php',
     'TestController' => $baseDir . '/controllers/TestController.php',
 );

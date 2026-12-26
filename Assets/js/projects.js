@@ -35,4 +35,15 @@ $(document).ready(function () {
 
     });
 
+
+    $(".projects-modal").iziModal({
+        width: 760,
+        radius: 14,
+        padding: 0,
+        zindex: 2000,
+        overlayColor: "rgba(0, 0, 0, 0.7)",
+        transitionIn: "comingIn",
+        transitionOut: "comingOut"
+    });
+
 });

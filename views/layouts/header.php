@@ -52,11 +52,16 @@ $navigation = [
 
                 <?php foreach ($navigation as $index => $item): ?>
 
+                    <?php
+                    $isActive = $currentPath === $item['key']
+                        || ($item['key'] !== '/' && str_starts_with($currentPath, $item['key'] . '/'));
+                    ?>
+
                     <li class="navigation-item">
                         <a
                             href="<?= e(site_url($item['url'])) ?>"
-                            class="navigation-link <?= $currentPath === $item['key'] ? 'active' : '' ?>"
-                            <?= $currentPath === $item['key'] ? 'aria-current="page"' : '' ?>
+                            class="navigation-link <?= $isActive ? 'active' : '' ?>"
+                            <?= $isActive ? 'aria-current="page"' : '' ?>
                         >
                             <?= e($item['label']) ?>
                         </a>
@@ -69,7 +74,7 @@ $navigation = [
 
                             <button
                                 type="button"
-                                class="navigation-link dropdown-toggle"
+                                class="navigation-link dropdown-toggle <?= str_starts_with($currentPath, '/services') ? 'active' : '' ?>"
                                 aria-expanded="false"
                             >
                                 Services

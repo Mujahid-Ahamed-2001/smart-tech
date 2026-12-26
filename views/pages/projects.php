@@ -67,7 +67,7 @@
 
         <div class="projects-list">
 
-            <?php foreach ($projects as $project): ?>
+            <?php foreach ($projects as $index => $project): ?>
 
                 <article class="projects-card" data-category="<?= e($project['category_slug']) ?>">
 
@@ -96,14 +96,15 @@
 
                         <p><?= e($project['description']) ?></p>
 
-                        <a
-                            href="<?= e($project['url']) ?>"
+                        <button
+                            type="button"
                             class="projects-card-link"
+                            data-izimodal-open="#project-modal-<?= $index ?>"
                             aria-label="View Project: <?= e($project['title']) ?>"
                         >
                             View Project
                             <i class="ti ti-arrow-right"></i>
-                        </a>
+                        </button>
 
                     </div>
 
@@ -118,6 +119,98 @@
     </div>
 
 </section>
+
+
+<?php foreach ($projects as $index => $project): ?>
+
+    <div id="project-modal-<?= $index ?>" class="projects-modal" aria-hidden="true">
+
+        <div class="project-modal">
+
+            <button type="button" class="project-modal-close" data-izimodal-close aria-label="Close">
+                <i class="ti ti-x"></i>
+            </button>
+
+            <div class="project-modal-image">
+
+                <?php if (!empty($project['image'])): ?>
+                    <img
+                        src="<?= e(asset_url($project['image'])) ?>"
+                        alt="<?= e($project['title']) ?>"
+                        loading="lazy"
+                    >
+                <?php else: ?>
+                    <i class="ti <?= e($project['icon']) ?> project-modal-placeholder"></i>
+                <?php endif; ?>
+
+                <span class="projects-card-category">
+                    <i class="ti <?= e($project['icon']) ?>"></i>
+                    <?= e($project['category']) ?>
+                </span>
+
+            </div>
+
+            <div class="project-modal-body">
+
+                <h2><?= e($project['title']) ?></h2>
+
+                <ul class="project-modal-info">
+                    <li>
+                        <i class="ti ti-user"></i>
+                        <div>
+                            <span>Client</span>
+                            <strong><?= e($project['client']) ?></strong>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="ti ti-map-pin"></i>
+                        <div>
+                            <span>Location</span>
+                            <strong><?= e($project['location']) ?></strong>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="ti ti-calendar-event"></i>
+                        <div>
+                            <span>Completed</span>
+                            <strong><?= e($project['date']) ?></strong>
+                        </div>
+                    </li>
+                </ul>
+
+                <p class="project-modal-text"><?= e($project['details']) ?></p>
+
+                <h3>What We Did</h3>
+
+                <ul class="project-modal-list">
+                    <?php foreach ($project['services'] as $service): ?>
+                        <li>
+                            <i class="ti ti-circle-check"></i>
+                            <?= e($service) ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+
+                <div class="project-modal-actions">
+
+                    <a href="<?= e(site_url('/contact-us')) ?>" class="projects-btn projects-btn-primary">
+                        Discuss a Similar Project
+                        <i class="ti ti-arrow-right"></i>
+                    </a>
+
+                    <button type="button" class="projects-btn projects-btn-outline" data-izimodal-close>
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<?php endforeach; ?>
 <section class="projects-cta-section">
 
     <div class="projects-container">
