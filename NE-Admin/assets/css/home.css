@@ -1,0 +1,801 @@
+
+/* =========================================
+   DASHBOARD STATISTICS
+========================================= */
+
+.st-dashboard-stats {
+    width: 100%;
+}
+
+.st-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Individual Card */
+
+.st-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px 14px;
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.st-stat-card:hover {
+    border-color: rgba(220, 38, 38, 0.35);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.045);
+    transform: translateY(-2px);
+}
+
+/* Icon */
+
+.st-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #dc2626;
+    font-size: 21px;
+}
+
+/* Card Content */
+
+.st-stat-content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.st-stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #697386;
+    line-height: 1.4;
+    margin-bottom: 3px;
+}
+
+.st-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #171717;
+    line-height: 1.2;
+    margin: 0 0 7px;
+}
+
+/* Growth */
+
+.st-stat-growth {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.st-stat-growth i {
+    font-size: 14px;
+}
+
+.st-stat-growth.positive {
+    color: #15965a;
+}
+
+.st-stat-growth.negative {
+    color: #dc2626;
+}
+
+.st-stat-growth.neutral {
+    color: #8a8f98;
+}
+
+/* Comparison Period */
+
+.st-stat-period {
+    color: #9399a5;
+    font-size: 10px;
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1199.98px) {
+    .st-stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .st-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .st-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .st-stat-card {
+        padding: 13px 10px;
+        gap: 9px;
+    }
+
+    .st-stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .st-stat-label {
+        font-size: 10px;
+    }
+
+    .st-stat-value {
+        font-size: 21px;
+    }
+
+    .st-stat-period {
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================
+   DARK MODE
+   Existing theme selector: data-skin="dark"
+========================================= */
+
+html[data-skin="dark"] .st-stat-card {
+    background: #1c1c1f;
+    border-color: #303035;
+}
+
+html[data-skin="dark"] .st-stat-card:hover {
+    border-color: rgba(220, 38, 38, 0.55);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+html[data-skin="dark"] .st-stat-icon {
+    background: rgba(220, 38, 38, 0.15);
+    color: #ff5555;
+}
+
+html[data-skin="dark"] .st-stat-label {
+    color: #a1a1aa;
+}
+
+html[data-skin="dark"] .st-stat-value {
+    color: #f5f5f5;
+}
+
+html[data-skin="dark"] .st-stat-period {
+    color: #85858f;
+}
+
+html[data-skin="dark"] .st-stat-growth.positive {
+    color: #4ade80;
+}
+
+html[data-skin="dark"] .st-stat-growth.negative {
+    color: #ff6666;
+}
+
+html[data-skin="dark"] .st-stat-growth.neutral {
+    color: #a1a1aa;
+}
+
+
+/* =========================================
+   DASHBOARD ANALYTICS
+========================================= */
+
+.st-dashboard-analytics {
+    width: 100%;
+}
+
+.st-analytics-card {
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* Header */
+
+.st-analytics-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 18px 8px;
+}
+
+.st-analytics-title {
+    font-size: 14px;
+    font-weight: 650;
+    color: #171717;
+    margin: 0;
+}
+
+/* Chart Legend */
+
+.st-chart-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.st-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #697386;
+}
+
+.st-legend-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.st-legend-dot.total {
+    background: #dc2626;
+}
+
+.st-legend-dot.new {
+    background: #52525b;
+}
+
+.st-legend-dot.converted {
+    background: #f59e0b;
+}
+
+/* Chart Body */
+
+.st-analytics-body {
+    padding: 0 12px 12px;
+    min-width: 0;
+}
+
+#stInquiriesChart {
+    width: 100%;
+    min-height: 270px;
+}
+
+#stInquiryStatusChart {
+    width: 100%;
+    min-height: 270px;
+}
+
+.st-status-chart-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ApexCharts Adjustments */
+
+.st-analytics-card .apexcharts-tooltip {
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 7px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+}
+
+.st-analytics-card .apexcharts-legend-text {
+    color: #52525b !important;
+    font-size: 11px !important;
+}
+
+.st-analytics-card .apexcharts-xaxis-label,
+.st-analytics-card .apexcharts-yaxis-label {
+    font-size: 10px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    #stInquiriesChart,
+    #stInquiryStatusChart {
+        min-height: 250px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .st-analytics-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px 14px 5px;
+    }
+
+    .st-chart-legend {
+        gap: 10px;
+    }
+
+    .st-analytics-body {
+        padding: 0 5px 10px;
+    }
+
+    #stInquiriesChart,
+    #stInquiryStatusChart {
+        min-height: 240px;
+    }
+
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+html[data-skin="dark"] .st-analytics-card {
+    background: #1c1c1f;
+    border-color: #303035;
+}
+
+html[data-skin="dark"] .st-analytics-title {
+    color: #f5f5f5;
+}
+
+html[data-skin="dark"] .st-chart-legend span {
+    color: #a1a1aa;
+}
+
+html[data-skin="dark"] .st-analytics-card .apexcharts-legend-text {
+    color: #d4d4d8 !important;
+}
+
+html[data-skin="dark"] .st-analytics-card .apexcharts-tooltip {
+    background: #27272a !important;
+    border-color: #404046 !important;
+    color: #f5f5f5 !important;
+}
+
+html[data-skin="dark"] .st-analytics-card .apexcharts-tooltip-title {
+    background: #303035 !important;
+    border-bottom-color: #404046 !important;
+    color: #f5f5f5 !important;
+}
+
+html[data-skin="dark"] .st-analytics-card .apexcharts-tooltip-text,
+html[data-skin="dark"] .st-analytics-card .apexcharts-tooltip-y-group,
+html[data-skin="dark"] .st-analytics-card .apexcharts-tooltip-text-y-label,
+html[data-skin="dark"] .st-analytics-card .apexcharts-tooltip-text-y-value {
+    color: #e4e4e7 !important;
+}
+
+
+
+/* =========================================
+   RECENT INQUIRIES & ACTIVITY
+========================================= */
+
+.st-dashboard-recent {
+    width: 100%;
+}
+
+.st-recent-card {
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.st-recent-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 17px;
+    gap: 10px;
+}
+
+.st-recent-title {
+    font-size: 14px;
+    font-weight: 650;
+    color: #171717;
+    margin: 0;
+}
+
+.st-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.st-view-all:hover {
+    color: #991b1b;
+}
+
+.st-view-all i {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RECENT INQUIRIES TABLE
+========================================= */
+
+.st-recent-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.st-recent-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.st-recent-table thead th {
+    background: #f3f5f9;
+    color: #626b7a;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 11px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.st-recent-table tbody td {
+    color: #555f70;
+    font-size: 10px;
+    font-weight: 400;
+    padding: 12px 10px;
+    border-bottom: 1px solid #f0f1f3;
+    vertical-align: middle;
+}
+
+.st-recent-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.st-recent-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.st-recent-table tbody tr:hover {
+    background: #fffafa;
+}
+
+.st-inquiry-name {
+    font-weight: 600;
+    color: #303744;
+}
+
+
+/* =========================================
+   INQUIRY STATUS BADGES
+========================================= */
+
+.st-inquiry-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.st-inquiry-status.new {
+    background: #e5f1ff;
+    color: #1769c2;
+}
+
+.st-inquiry-status.contacted {
+    background: #fff0d9;
+    color: #a66a0a;
+}
+
+.st-inquiry-status.followup {
+    background: #eee9ff;
+    color: #7051d5;
+}
+
+.st-inquiry-status.converted {
+    background: #dff6ed;
+    color: #13865c;
+}
+
+
+/* =========================================
+   INQUIRY ACTION BUTTON
+========================================= */
+
+.st-inquiry-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 6px;
+    color: #dc2626;
+    background: #fff0f0;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.st-inquiry-action:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   RECENT ACTIVITY
+========================================= */
+
+.st-activity-list {
+    padding: 0 16px 8px;
+}
+
+.st-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid #f0f1f3;
+    min-width: 0;
+}
+
+.st-activity-item:last-child {
+    border-bottom: none;
+}
+
+.st-activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.st-activity-icon.inquiry {
+    background: #27b49b;
+}
+
+.st-activity-icon.blog {
+    background: #8563e8;
+}
+
+.st-activity-icon.product {
+    background: #2477e8;
+}
+
+.st-activity-icon.user {
+    background: #f5ad32;
+}
+
+.st-activity-icon.settings {
+    background: #16a3b7;
+}
+
+
+/* Activity Content */
+
+.st-activity-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.st-activity-description {
+    color: #414a59;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.st-activity-description strong {
+    color: #273142;
+    font-weight: 650;
+}
+
+.st-activity-subtitle {
+    color: #8a93a2;
+    font-size: 9px;
+    margin-top: 2px;
+}
+
+.st-activity-time {
+    flex-shrink: 0;
+    color: #858e9c;
+    font-size: 9px;
+    white-space: nowrap;
+    align-self: flex-start;
+    padding-top: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .st-recent-table {
+        min-width: 750px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .st-recent-header {
+        padding: 13px 12px;
+    }
+
+    .st-recent-title {
+        font-size: 13px;
+    }
+
+    .st-activity-list {
+        padding: 0 12px 8px;
+    }
+
+    .st-activity-item {
+        gap: 8px;
+    }
+
+    .st-activity-icon {
+        width: 29px;
+        height: 29px;
+        font-size: 14px;
+    }
+
+    .st-activity-description {
+        font-size: 9px;
+    }
+
+    .st-activity-time {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+/* Main Cards */
+
+html[data-skin="dark"] .st-recent-card {
+    background: #1c1c1f;
+    border-color: #303035;
+}
+
+/* Headers */
+
+html[data-skin="dark"] .st-recent-title {
+    color: #f5f5f5;
+}
+
+html[data-skin="dark"] .st-view-all {
+    color: #ff5555;
+}
+
+html[data-skin="dark"] .st-view-all:hover {
+    color: #ff7777;
+}
+
+/* Table */
+
+html[data-skin="dark"] .st-recent-table thead th {
+    background: #27272b;
+    color: #b5b5c0;
+    border-bottom-color: #35353b;
+}
+
+html[data-skin="dark"] .st-recent-table tbody td {
+    color: #b8b8c2;
+    border-bottom-color: #303035;
+}
+
+html[data-skin="dark"] .st-recent-table tbody tr:hover {
+    background: #262125;
+}
+
+html[data-skin="dark"] .st-inquiry-name {
+    color: #eeeeef;
+}
+
+/* Status Badges */
+
+html[data-skin="dark"] .st-inquiry-status.new {
+    background: rgba(23, 105, 194, 0.20);
+    color: #72b4ff;
+}
+
+html[data-skin="dark"] .st-inquiry-status.contacted {
+    background: rgba(166, 106, 10, 0.20);
+    color: #ffc46c;
+}
+
+html[data-skin="dark"] .st-inquiry-status.followup {
+    background: rgba(112, 81, 213, 0.20);
+    color: #b7a0ff;
+}
+
+html[data-skin="dark"] .st-inquiry-status.converted {
+    background: rgba(19, 134, 92, 0.20);
+    color: #65d6a7;
+}
+
+/* Actions */
+
+html[data-skin="dark"] .st-inquiry-action {
+    background: rgba(220, 38, 38, 0.15);
+    color: #ff6666;
+}
+
+html[data-skin="dark"] .st-inquiry-action:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Activity */
+
+html[data-skin="dark"] .st-activity-item {
+    border-bottom-color: #303035;
+}
+
+html[data-skin="dark"] .st-activity-description {
+    color: #c4c4cc;
+}
+
+html[data-skin="dark"] .st-activity-description strong {
+    color: #f5f5f5;
+}
+
+html[data-skin="dark"] .st-activity-subtitle {
+    color: #85858f;
+}
+
+html[data-skin="dark"] .st-activity-time {
+    color: #9999a5;
+}
