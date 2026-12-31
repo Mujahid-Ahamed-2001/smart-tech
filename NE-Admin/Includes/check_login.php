@@ -4,7 +4,7 @@ require_once __DIR__ . "/../../config/database.php";
 require_once __DIR__ . "/../Functions/Auth.php";
 
 // Change this to your actual admin logout URL
-$logoutUrl = "/smart-tech/NE-Admin/logout.php";
+$logoutUrl = "./logout.php";
 
 $auth = new Auth();
 

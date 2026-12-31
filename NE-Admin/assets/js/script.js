@@ -138,6 +138,10 @@ $(document).on('keyup', function(e) {
     if (e.key === 'Escape') {
         toggleSidebar();
     }
+    if (e.key === 'F11') {
+        e.preventDefault();
+        $(document).find("#toggleFullscreen").trigger("click");
+    }
 });
 
 
