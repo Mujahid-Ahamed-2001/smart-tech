@@ -77,7 +77,29 @@ if (empty($condition)) {
             }
 
             break;
+        case 'userHeaderFetch':
+            include_once __DIR__ . "/../Functions/Auth.php";
 
+            $auth = new Auth();
+            $userHeaderFetch = $auth->userHeaderFetch();
+
+            if ($userHeaderFetch !== false) {
+
+                $response = [
+                    "status" => 1,
+                    "userHeaderFetch" => $userHeaderFetch
+                ];
+
+            } else {
+
+                $response = [
+                    "status" => 0,
+                    "message" => "Unable to fetch user information. Please login again."
+                ];
+
+            }
+
+            break;
         default:
 
             $response = [

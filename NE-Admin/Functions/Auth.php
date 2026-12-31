@@ -56,6 +56,44 @@ class Auth extends Dbh
         }
     }
 
+    function userHeaderFetch()
+    {
+        try {
+            $loginResult = $this->checkLogin();
+
+            if ($loginResult === false) {
+                return false;
+            }
+
+            // Get authenticated user ID
+            $user_id = $loginResult['user_id'];
+            $pdo = $this->createConnection();
+            $sql = "SELECT first_name, last_name, email, user_type 
+                    FROM users WHERE id = ?  LIMIT 1";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$user_id]);
+            $user = $stmt->fetch();
+            if($user)
+            {
+                return $user;
+            }
+            else
+            {
+                return false;
+            }
+            
+        } catch (PDOException $e) {
+
+            if (class_exists('ErrorHandler')) {
+                ErrorHandler::log('Unable to fetch User Data for Header.', $e);
+            } else {
+                error_log('Unable to fetch User Data for Header');
+            }
+
+            return false;
+        }
+    }
+
 
     // Check whether the user is authenticated
     public function checkLogin()
@@ -75,17 +113,29 @@ class Auth extends Dbh
 
             $tokenHash = hash('sha256', $token);
 
+            // Allowed user types
+            $userType = ["admin", "staff", "super admin"];
+
+            $placeholders = implode(',', array_fill(0, count($userType), '?'));
+
             $pdo = $this->createConnection();
 
-            $sql = "SELECT user_id
-                    FROM user_sessions
-                    WHERE token_hash = ?
-                    AND expires_at > NOW()
-                    AND revoked_at IS NULL
+            $sql = "SELECT us.user_id
+                    FROM user_sessions us
+                    INNER JOIN users u ON us.user_id= u.id
+                    WHERE us.token_hash = ?
+                    AND us.expires_at > NOW()
+                    AND us.revoked_at IS NULL
+                    AND u.is_active = 1
+                    AND u.user_type IN ($placeholders)
                     LIMIT 1";
 
             $stmt = $pdo->prepare($sql);
-            $stmt->execute([$tokenHash]);
+
+            $stmt->execute([
+                $tokenHash,
+                ...$userType
+            ]);
 
             $session = $stmt->fetch();
 

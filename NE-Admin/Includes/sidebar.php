@@ -25,55 +25,6 @@
 
                 </ul>
             </div>
-
-
-            <!-- WEBSITE MANAGEMENT -->
-
-            <div class="nav-group show">
-                <a href="#" class="nav-label">WEBSITE MANAGEMENT</a>
-
-                <ul class="nav nav-sidebar">
-
-                    <li class="nav-item">
-                        <a href="#" class="nav-link has-sub">
-                            <i class="ti ti-world"></i>
-                            <span>Website Pages</span>
-                        </a>
-
-                        <nav class="nav nav-sub">
-                            <a href="#" class="nav-sub-link">Homepage</a>
-                            <a href="#" class="nav-sub-link">About Us</a>
-                            <a href="#" class="nav-sub-link">Contact Us</a>
-                            <a href="#" class="nav-sub-link">Terms & Conditions</a>
-                            <a href="#" class="nav-sub-link">Privacy Policy</a>
-                        </nav>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="ti ti-layout-navbar"></i>
-                            <span>Header & Navigation</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="ti ti-layout-bottombar"></i>
-                            <span>Footer Management</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="ti ti-seo"></i>
-                            <span>SEO Settings</span>
-                        </a>
-                    </li>
-
-                </ul>
-            </div>
-
-
             <!-- PRODUCTS & SERVICES -->
 
             <div class="nav-group show">
@@ -180,25 +131,6 @@
                 </ul>
             </div>
 
-
-            <!-- MEDIA -->
-
-            <div class="nav-group show">
-                <a href="#" class="nav-label">MEDIA MANAGEMENT</a>
-
-                <ul class="nav nav-sidebar">
-
-                    <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="ti ti-photo"></i>
-                            <span>Media Library</span>
-                        </a>
-                    </li>
-
-                </ul>
-            </div>
-
-
             <!-- USERS & SETTINGS -->
 
             <div class="nav-group show">
@@ -245,6 +177,72 @@
             </div>
 
 
+            <!-- MEDIA -->
+
+            <div class="nav-group show">
+                <a href="#" class="nav-label">MEDIA MANAGEMENT</a>
+
+                <ul class="nav nav-sidebar">
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ti ti-photo"></i>
+                            <span>Media Library</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
+
+            <!-- WEBSITE MANAGEMENT -->
+
+            <div class="nav-group show">
+                <a href="#" class="nav-label">WEBSITE MANAGEMENT</a>
+
+                <ul class="nav nav-sidebar">
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link has-sub">
+                            <i class="ti ti-world"></i>
+                            <span>Website Pages</span>
+                        </a>
+
+                        <nav class="nav nav-sub">
+                            <a href="#" class="nav-sub-link">Homepage</a>
+                            <a href="#" class="nav-sub-link">About Us</a>
+                            <a href="#" class="nav-sub-link">Contact Us</a>
+                            <a href="#" class="nav-sub-link">Terms & Conditions</a>
+                            <a href="#" class="nav-sub-link">Privacy Policy</a>
+                        </nav>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ti ti-layout-navbar"></i>
+                            <span>Header & Navigation</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ti ti-layout-bottombar"></i>
+                            <span>Footer Management</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="ti ti-seo"></i>
+                            <span>SEO Settings</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+
             <!-- =====================================
                 FUTURE MODULES
             ====================================== -->
@@ -256,7 +254,7 @@
 
                     <li class="nav-item">
                         <a href="#" class="nav-link has-sub">
-                            <i class="ti ti-users-group"></i>
+                            <i class="ti ti-users"></i>
                             <span>Customers</span>
                         </a>
 
@@ -372,12 +370,11 @@
         </div><!-- sidebar-body -->
         <div class="sidebar-footer">
             <div class="sidebar-footer-top">
-                <div class="sidebar-footer-thumb">
-                    <img src="./assets/img/avatar.png" alt="">
+                <div class="sidebar-footer-thumb avatar initials bg-primary">
                 </div><!-- sidebar-footer-thumb -->
                 <div class="sidebar-footer-body">
-                    <h6><a href="./pages/profile.html">Shaira Diaz</a></h6>
-                    <p>Premium Member</p>
+                    <h6><a href="./pages/profile.html" class="headerUserName"></a></h6>
+                    <p class="headerUserType"></p>
                 </div><!-- sidebar-footer-body -->
                 <a id="sidebarFooterMenu" href="" class="dropdown-link"><i class="ri-arrow-down-s-line"></i></a>
             </div><!-- sidebar-footer-top -->
