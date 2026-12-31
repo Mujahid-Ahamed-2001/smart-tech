@@ -75,7 +75,7 @@
     align-items: center;
     gap: 7px;
 
-    color: #202938;
+    color: #111111;
     font-family: 'Quicksand', sans-serif;
     font-size: 13px;
     font-weight: 600;
@@ -91,7 +91,7 @@
 
 .navigation-link:hover,
 .navigation-link.active {
-    color: #0866d8;
+    color: #e30613;
 }
 
 /* ========================================
@@ -153,7 +153,7 @@
     display: block;
     padding: 11px 18px;
 
-    color: #303b4c;
+    color: #333333;
     font-size: 13px;
     text-decoration: none;
 
@@ -161,8 +161,8 @@
 }
 
 .dropdown-menu a:hover {
-    color: #0866d8;
-    background: #f3f7ff;
+    color: #e30613;
+    background: #fff1f1;
 }
 
 .dropdown-menu .dropdown-view-all {
@@ -172,7 +172,7 @@
 }
 
 .dropdown-menu .dropdown-view-all a {
-    color: #0866d8;
+    color: #e30613;
     font-weight: 600;
 }
 
@@ -190,7 +190,7 @@
     height: 38px;
     padding: 0 20px;
 
-    background: #0866d8;
+    background: #e30613;
     color: #ffffff;
 
     border-radius: 5px;
@@ -204,7 +204,7 @@
 
 .header-quote-button:hover,
 .mobile-quote-button:hover {
-    background: #064fa9;
+    background: #b8050f;
     color: #ffffff;
 }
 
@@ -235,7 +235,7 @@
 
     margin: 5px auto;
 
-    background: #172b45;
+    background: #111111;
     border-radius: 3px;
 
     transition: all 0.25s ease;

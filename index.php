@@ -38,6 +38,7 @@ foreach ([
     ['/about', 'PageController', 'about'],
     ['/projects', 'PageController', 'projects'],
     ['/products', 'ProductController', 'index'],
+    ['/services', 'ServiceController', 'index'],
     ['/blog', 'BlogController', 'index'],
     ['/contact-us', 'PageController', 'contact'],
 ] as [$path, $controller, $method]) {
@@ -46,6 +47,10 @@ foreach ([
         $router->get($path, [$controller, $method]);
     }
 }
+
+$router->get('/services/{slug}', [ServiceController::class, 'show']);
+
+$router->get('/products/{slug}', [ProductController::class, 'show']);
 
 // Contact form submit (protected with CSRF token)
 $router->post('/contact-us', [LeadController::class, 'store'], [csrf_middleware()]);

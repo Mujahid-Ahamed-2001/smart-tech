@@ -108,7 +108,7 @@
             <!-- Brand -->
             <div class="error-brand">
 
-                <img src="<?= function_exists('site_url') ? e(site_url('assets/images/logo/logo.webp')) : '/assets/images/logo/logo.webp' ?>"
+                <img src="<?= function_exists('site_url') ? e(site_url('assets/images/logo/favicon.png')) : '/assets/images/logo/favicon.png' ?>"
                      alt="Smart Tech Solutions Logo">
 
                 <div class="error-brand-text">

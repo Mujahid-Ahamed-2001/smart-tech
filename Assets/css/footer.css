@@ -5,7 +5,7 @@
 
 .site-footer {
     width: 100%;
-    background: #061431;
+    background: #0b0b0b;
     color: #ffffff;
     padding: 48px 0 0;
 }
@@ -53,7 +53,7 @@
 
 .footer-description {
     max-width: 260px;
-    color: #b8c5d9;
+    color: #b5b5b5;
     font-size: 12px;
     line-height: 1.8;
     margin: 0 0 18px;
@@ -89,8 +89,8 @@
 
 .footer-social-links a:hover {
     color: #ffffff;
-    background: #0866d8;
-    border-color: #0866d8;
+    background: #e30613;
+    border-color: #e30613;
     transform: translateY(-3px);
 }
 
@@ -118,14 +118,14 @@
 
 .footer-column ul li a {
     display: inline-block;
-    color: #b8c5d9;
+    color: #b5b5b5;
     font-size: 12px;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .footer-column ul li a:hover {
-    color: #4d9aff;
+    color: #ff2d2d;
 }
 
 
@@ -138,7 +138,7 @@
     align-items: flex-start;
     gap: 11px;
 
-    color: #b8c5d9;
+    color: #b5b5b5;
     font-size: 12px;
     line-height: 1.7;
 
@@ -165,7 +165,7 @@
 }
 
 .footer-bottom p {
-    color: #aebbd0;
+    color: #a8a8a8;
     font-size: 11px;
     margin: 0;
 }
