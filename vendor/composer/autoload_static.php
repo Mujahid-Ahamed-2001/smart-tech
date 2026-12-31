@@ -23,6 +23,7 @@ class ComposerStaticInitddd9d7c9073b16df0a6cb5c00459f4d6
         'Product' => __DIR__ . '/../..' . '/models/Product.php',
         'ProductController' => __DIR__ . '/../..' . '/controllers/ProductController.php',
         'Router' => __DIR__ . '/../..' . '/core/Router.php',
+        'ServiceController' => __DIR__ . '/../..' . '/controllers/ServiceController.php',
         'TestController' => __DIR__ . '/../..' . '/controllers/TestController.php',
     );
 

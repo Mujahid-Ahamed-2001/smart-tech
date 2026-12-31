@@ -219,7 +219,16 @@ class PageController extends Controller
                 'category_slug' => 'office-setup',
                 'icon' => 'ti-building',
                 'image' => 'images/Uploads/Projects/Office-Network-Setup.webp',
-                'url' => '#'
+                'client' => 'ABC Holdings (Pvt) Ltd',
+                'location' => 'Colombo 03',
+                'date' => 'March 2026',
+                'details' => 'We set up the complete IT environment for a new 40-seat corporate office, from the network cabling to ready-to-use workstations for every staff member.',
+                'services' => [
+                    '40 workstations installed and configured',
+                    'Structured cabling and network rack setup',
+                    'Office Wi-Fi with a separate guest network',
+                    'Printer, scanner and file sharing setup',
+                ]
             ],
             [
                 'title' => 'Multi-Branch Network Deployment',
@@ -228,7 +237,16 @@ class PageController extends Controller
                 'category_slug' => 'networking',
                 'icon' => 'ti-affiliate',
                 'image' => 'images/Uploads/Projects/Professional-Blue-Cabled-Network-Rack.webp',
-                'url' => '#'
+                'client' => 'Lanka Retail Group',
+                'location' => 'Colombo, Kandy & Galle',
+                'date' => 'January 2026',
+                'details' => 'We connected five branches into one secure network, so every branch can safely share data and systems with the head office.',
+                'services' => [
+                    'Secure VPN links between all branches',
+                    'Firewall and router configuration',
+                    'Central network monitoring',
+                    'Network documentation and staff training',
+                ]
             ],
             [
                 'title' => 'Retail POS System Implementation',
@@ -237,7 +255,16 @@ class PageController extends Controller
                 'category_slug' => 'software-solutions',
                 'icon' => 'ti-app-window',
                 'image' => '',
-                'url' => '#'
+                'client' => 'City Super Mart',
+                'location' => 'Panadura',
+                'date' => 'November 2025',
+                'details' => 'We deployed a complete point of sale system with billing, stock management and daily sales reports for a busy retail store.',
+                'services' => [
+                    'POS software installation and setup',
+                    'Barcode scanners, receipt printers and cash drawers',
+                    'Stock and supplier management setup',
+                    'Staff training and after-sales support',
+                ]
             ],
             [
                 'title' => 'CCTV Surveillance System',
@@ -246,7 +273,16 @@ class PageController extends Controller
                 'category_slug' => 'security-solutions',
                 'icon' => 'ti-shield-check',
                 'image' => 'images/Uploads/Projects/security-cameras-for-warehouse.webp',
-                'url' => '#'
+                'client' => 'Prime Logistics Warehouse',
+                'location' => 'Biyagama',
+                'date' => 'September 2025',
+                'details' => 'We installed a high-definition CCTV system covering the full warehouse, with remote viewing from mobile phones and computers.',
+                'services' => [
+                    '24 HD cameras with night vision',
+                    'NVR with 30 days of recording',
+                    'Remote viewing on mobile and PC',
+                    'Monitoring station setup',
+                ]
             ],
             [
                 'title' => 'Enterprise Wi-Fi Setup',
@@ -255,7 +291,16 @@ class PageController extends Controller
                 'category_slug' => 'it-infrastructure',
                 'icon' => 'ti-stack-2',
                 'image' => '',
-                'url' => '#'
+                'client' => 'Green Valley Apparel',
+                'location' => 'Katunayake',
+                'date' => 'July 2025',
+                'details' => 'We designed and installed a stable, high-performance Wi-Fi network that covers every floor of a large office and factory premises.',
+                'services' => [
+                    'Site survey and coverage planning',
+                    '12 ceiling-mounted access points',
+                    'Central Wi-Fi controller setup',
+                    'Separate staff and guest networks',
+                ]
             ],
             [
                 'title' => 'Server & Storage Solution',
@@ -264,7 +309,16 @@ class PageController extends Controller
                 'category_slug' => 'hardware-setup',
                 'icon' => 'ti-device-desktop',
                 'image' => '',
-                'url' => '#'
+                'client' => 'Sunrise Finance (Pvt) Ltd',
+                'location' => 'Colombo 07',
+                'date' => 'May 2025',
+                'details' => 'We configured a secure server and backup storage solution, so business data is always safe, backed up and available.',
+                'services' => [
+                    'Rack server installation and setup',
+                    'NAS storage with automatic daily backups',
+                    'User accounts and access permissions',
+                    'Backup testing and recovery plan',
+                ]
             ],
         ];
 
@@ -277,9 +331,11 @@ class PageController extends Controller
             'projects' => $projects,
             'heroImage' => $heroImage,
             'pageStyles' => [
+                'lib/izimodal/iziModal.min.css',
                 'css/projects.css'
             ],
             'pageScripts' => [
+                'lib/izimodal/iziModal.min.js',
                 'js/projects.js'
             ]
         ]);
